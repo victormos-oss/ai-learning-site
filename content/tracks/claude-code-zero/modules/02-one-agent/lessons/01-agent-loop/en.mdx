@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"One loop & Bash is all you need"* — One tool + one loop = one Agent.
+> *"One loop & Bash is all you need"*, One tool + one loop = one Agent.
 >
-> **Harness Layer**: The Loop — the first bridge between the model and the real world.
+> **Harness Layer**: The Loop, the first bridge between the model and the real world.
 
 ---
 
@@ -27,7 +27,7 @@ attribution:
 
 You ask the model: "List the files in my directory and run XXX.py."
 
-The model can output a bash command, but once it's done outputting, it stops — it won't execute the command on its own, and it won't keep reasoning based on the result.
+The model can output a bash command, but once it's done outputting, it stops, it won't execute the command on its own, and it won't keep reasoning based on the result.
 
 You could run it manually, paste the output back into the chat, and let it continue. Next command comes out, you run it again, paste it back.
 
@@ -127,7 +127,7 @@ def agent_loop(messages):
         messages.append({"role": "user", "content": results})
 ```
 
-Just over 30 lines — that's the minimal runnable agent harness kernel. It's not intelligence itself, but the smallest runtime framework that lets the model keep acting. The model decides (whether to call a tool, which one), the harness executes (calls the tool and appends the result as a new message). The next 16 chapters all add mechanisms on top of this loop. The loop itself never changes.
+Just over 30 lines, that's the minimal runnable agent harness kernel. It's not intelligence itself, but the smallest runtime framework that lets the model keep acting. The model decides (whether to call a tool, which one), the harness executes (calls the tool and appends the result as a new message). The next 16 chapters all add mechanisms on top of this loop. The loop itself never changes.
 
 ---
 
@@ -163,4 +163,4 @@ What to watch for: When does the model call a tool (loop continues), and when do
 
 ## What's Next
 
-Right now the model only has bash — reading files requires `cat`, writing files requires `echo ... >`, finding files requires `find`. Ugly and error-prone.
+Right now the model only has bash, reading files requires `cat`, writing files requires `echo ... >`, finding files requires `find`. Ugly and error-prone.

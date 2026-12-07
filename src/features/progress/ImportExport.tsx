@@ -43,7 +43,7 @@ function ImportField({ onFile }: ImportFieldProps) {
         accept="application/json,.json"
         aria-describedby={hintId}
         onChange={onChange}
-        className="max-w-xs text-sm file:mr-3 file:rounded-flap file:border-0 file:bg-ink file:px-3 file:py-2 file:font-semibold file:text-paper"
+        className="max-w-xs text-sm file:mr-3 file:rounded-flap file:border-0 file:bg-flap file:px-3 file:py-2 file:font-board file:font-bold file:tracking-wide file:text-flap-ink file:uppercase file:shadow-[0_2px_0_var(--flap-slit)]"
       />
       <span id={hintId} className="text-sm text-ink-muted">
         {t("importHint")}

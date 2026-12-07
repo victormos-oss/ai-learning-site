@@ -16,6 +16,7 @@
   "language": "Language",
   "board": "Departures board",
   "allLessons": "Full timetable",
+  "foot": "MIT sources · attribution on every lesson",
   "practice": {
     "heading": "Practice checked in your terminal",
     "body": "Every module ends with a task you solve in Claude Code. A local script checks the result, no account, no upload.",

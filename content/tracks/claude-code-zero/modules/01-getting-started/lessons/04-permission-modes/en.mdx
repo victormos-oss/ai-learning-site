@@ -173,7 +173,7 @@ This mode is never recommended for interactive development on a codebase you car
 | Pair programming with Claude     | Default with selective allows                |
 | Reviewing someone else's PR      | Plan mode                                    |
 
-Auto mode deserves its own treatment -- it replaces per-action prompts with a safety classifier plus sandboxing and changes several adjacent behaviors (inline `!` commands, subagent hand-backs, Monitor deadlines). See [Auto Mode](/tracks/claude-code-zero/permission-modes) for the full picture.
+Auto mode deserves its own treatment, it replaces per-action prompts with a safety classifier plus sandboxing and changes several adjacent behaviors (inline `!` commands, subagent hand-backs, Monitor deadlines). See [Auto Mode](/tracks/claude-code-zero/permission-modes) for the full picture.
 
 ## Combining Modes in a Session
 
@@ -196,17 +196,17 @@ Auto mode (research preview, March 2026; default for Pro, Max, and Team plans si
 | Default                          | You, every time                         | None needed                                           |
 | Allowlisted tools                | Pre-approved patterns run; rest prompts | Your allowlist                                        |
 | Auto mode                        | The safety classifier                   | Sandboxing + classifier, still prompts for risky work |
-| `--dangerously-skip-permissions` | Nobody                                  | None -- you are the safety net                        |
+| `--dangerously-skip-permissions` | Nobody                                  | None, you are the safety net                        |
 
 Auto mode is not a rebrand of bypass permissions. Bypass removes the gate; auto mode adds a reviewer that never gets tired. The residual prompt traffic drops by an order of magnitude on ordinary feature work, but destructive commands, unknown network hosts, and ambiguous actions still stop for you.
 
 ### What the classifier actually does
 
-Each candidate action -- a Bash command, an edit, a subagent hand-back -- is evaluated against your permission rules plus a trained safety model. Three outcomes:
+Each candidate action, a Bash command, an edit, a subagent hand-back, is evaluated against your permission rules plus a trained safety model. Three outcomes:
 
-- **Allow** -- the action runs without a prompt.
-- **Ask** -- you get the normal permission prompt.
-- **Deny** -- the action is refused with the classifier's reason.
+- **Allow**, the action runs without a prompt.
+- **Ask**, you get the normal permission prompt.
+- **Deny**, the action is refused with the classifier's reason.
 
 Sandboxing makes the allow decision cheap to trust. Commands run in a restricted environment where filesystem writes outside the working tree and network access outside an allowlist fail on their own, so a mis-classified command cannot do the damage it would do unsandboxed.
 
@@ -222,7 +222,7 @@ Cycle modes in a session with `Shift+Tab`; auto mode appears as its own stop in 
 claude config set --global preferredPermissionMode auto
 ```
 
-To keep auto mode but re-prompt for a class of actions, add explicit `ask` rules -- explicit rules beat the classifier:
+To keep auto mode but re-prompt for a class of actions, add explicit `ask` rules, explicit rules beat the classifier:
 
 ```json
 {
@@ -252,7 +252,7 @@ Quick reference:
 
 #### Inline `!` commands
 
-Auto mode changed how inline shell snippets in skills and slash commands are judged: they follow default-mode permission rules instead of the classifier. A command no rule decides runs as a reviewed tool call. If you write skills, this matters -- your `!` prefixed setup commands will prompt unless they match an allow rule.
+Auto mode changed how inline shell snippets in skills and slash commands are judged: they follow default-mode permission rules instead of the classifier. A command no rule decides runs as a reviewed tool call. If you write skills, this matters, your `!` prefixed setup commands will prompt unless they match an allow rule.
 
 #### Subagent hand-backs
 
@@ -260,27 +260,27 @@ A subagent reports back to its caller through a dedicated hand-back call that th
 
 #### Monitor watches
 
-Monitor watches always have a deadline now -- at most 30 minutes, 10 minutes in single-prompt `-p` runs -- and notify Claude to re-arm when they expire. The old no-timeout persistent watch is gone; long-running watchers need explicit re-arm logic.
+Monitor watches always have a deadline now, at most 30 minutes, 10 minutes in single-prompt `-p` runs, and notify Claude to re-arm when they expire. The old no-timeout persistent watch is gone; long-running watchers need explicit re-arm logic.
 
 ### Where auto mode fits your workflow
 
-- **Everyday feature work** -- the intended home. Prompts drop to a handful per hour.
-- **Large refactors** -- combine with plan mode first; auto mode does not review the plan, only the actions.
-- **CI and unattended runs** -- still use explicit allowlists plus `--dangerously-skip-permissions` in containers. The classifier is a latency and attention optimization, not an unattended-run guarantee.
-- **Learning a new codebase** -- keep default mode. The prompts are a tour of what Claude is about to touch.
+- **Everyday feature work**, the intended home. Prompts drop to a handful per hour.
+- **Large refactors**, combine with plan mode first; auto mode does not review the plan, only the actions.
+- **CI and unattended runs**, still use explicit allowlists plus `--dangerously-skip-permissions` in containers. The classifier is a latency and attention optimization, not an unattended-run guarantee.
+- **Learning a new codebase**, keep default mode. The prompts are a tour of what Claude is about to touch.
 
 ### When the classifier gets it wrong
 
 Two failure directions, two fixes:
 
-- **Denies something safe, repeatedly** -- do not train yourself to approve by reflex. Add an explicit allow rule for the exact pattern (`Bash(npm run test:*)`, not `Bash(*)`). Explicit rules are checked before the classifier, so the deny disappears and the reasoning stays auditable.
-- **Allows something that worries you** -- add an `ask` rule for that command class. You keep the speedup everywhere else, and the sensitive category always stops for a human.
+- **Denies something safe, repeatedly**, do not train yourself to approve by reflex. Add an explicit allow rule for the exact pattern (`Bash(npm run test:*)`, not `Bash(*)`). Explicit rules are checked before the classifier, so the deny disappears and the reasoning stays auditable.
+- **Allows something that worries you**, add an `ask` rule for that command class. You keep the speedup everywhere else, and the sensitive category always stops for a human.
 
-If whole classes of actions misbehave after a Claude Code update, check the release notes before blaming your rules -- auto mode's internals (inline `!` handling, hand-back review, Monitor deadlines) have changed several times since March 2026.
+If whole classes of actions misbehave after a Claude Code update, check the release notes before blaming your rules, auto mode's internals (inline `!` handling, hand-back review, Monitor deadlines) have changed several times since March 2026.
 
 ### Tips
 
-- **Write allow rules for your hot path anyway.** Test commands, formatters, and your dev server should be allowlisted even under auto mode -- explicit rules are cheaper to evaluate and fully predictable.
+- **Write allow rules for your hot path anyway.** Test commands, formatters, and your dev server should be allowlisted even under auto mode, explicit rules are cheaper to evaluate and fully predictable.
 - **Read the deny reasons.** The classifier surfaces why it refused. A surprising deny usually means the action was more dangerous than it looked, or your rule set contradicts itself.
 - **Do not stack it with bypass.** Auto mode and `--dangerously-skip-permissions` are alternatives, not layers.
 - **Sandboxing is a separate setting.** Auto mode benefits from it but does not force it. Turn sandboxing on explicitly for the protection to apply.
@@ -288,10 +288,10 @@ If whole classes of actions misbehave after a Claude Code update, check the rele
 
 ## See Also
 
-- [Getting Started](/tracks/claude-code-zero/install) -- Basic setup and CLI usage
-- [Workflow Patterns](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/workflow-patterns.md) -- Workflows that benefit from mode switching
-- [Tips and Tricks](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/tips-and-tricks.md) -- CLI flags and shortcuts
-- [CI and Automation](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/ci-and-automation.md) -- Using --dangerously-skip-permissions in pipelines and containers
-- [Security Practices](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/security-practices.md) -- Secrets management and safe patterns
-- [Goal Mode](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/goal-mode.md) -- Long-running loops; permission interactions across turns
-- [Auto Mode](/tracks/claude-code-zero/permission-modes) -- The classifier-driven mode; what it approves, what it escalates
+- [Getting Started](/tracks/claude-code-zero/install), Basic setup and CLI usage
+- [Workflow Patterns](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/workflow-patterns.md), Workflows that benefit from mode switching
+- [Tips and Tricks](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/tips-and-tricks.md), CLI flags and shortcuts
+- [CI and Automation](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/ci-and-automation.md), Using --dangerously-skip-permissions in pipelines and containers
+- [Security Practices](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/security-practices.md), Secrets management and safe patterns
+- [Goal Mode](https://github.com/MuhammadUsmanGM/claude-code-best-practices/blob/8e7d4bf8ed384d08bdbb23f8408ec715fc259bc3/guides/goal-mode.md), Long-running loops; permission interactions across turns
+- [Auto Mode](/tracks/claude-code-zero/permission-modes), The classifier-driven mode; what it approves, what it escalates

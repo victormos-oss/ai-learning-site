@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"Hang on the loop, don't write into it"* — Hooks inject extension logic before and after tool execution.
+> *"Hang on the loop, don't write into it"*, Hooks inject extension logic before and after tool execution.
 >
-> **Harness Layer**: Hooks — Extension points that don't invade the loop.
+> **Harness Layer**: Hooks, Extension points that don't invade the loop.
 
 ---
 
@@ -202,8 +202,8 @@ Four hooks cover the critical nodes of the agent cycle: input → before executi
 | Component          | Before (s03)                             | After (s04)                                                                     |
 | ------------------ | ---------------------------------------- | ------------------------------------------------------------------------------- |
 | Extension method   | check_permission() hardcoded in the loop | HOOKS registry + trigger_hooks()                                                |
-| New functions      | —                                        | register_hook, trigger_hooks                                                    |
-| Hook callbacks     | —                                        | context_inject_hook, permission_hook, log_hook, large_output_hook, summary_hook |
+| New functions      |, | register_hook, trigger_hooks                                                    |
+| Hook callbacks     |, | context_inject_hook, permission_hook, log_hook, large_output_hook, summary_hook |
 | Loop               | Directly calls check_permission()        | Calls trigger_hooks("PreToolUse", ...)                                          |
 | Exit control       | None                                     | trigger_hooks("Stop", ...) can prevent exit                                     |
 | Input interception | None                                     | trigger_hooks("UserPromptSubmit", ...) can inject context                       |

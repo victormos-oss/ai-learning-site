@@ -12,6 +12,7 @@ import { appendExtras, headingFromFileName, type ExtraSection } from "./append-e
 import { extractTitle } from "./extract-title";
 import { inlineCodeFile } from "./inline-codefile";
 import { mkdocsAdmonitions } from "./mkdocs-admonitions";
+import { plainDashes } from "./plain-dashes";
 import { rewriteImages, type AssetRef } from "./rewrite-images";
 import { rewriteLinks, type LinkContext } from "./rewrite-links";
 import { stripHtmlComments } from "./strip-html-comments";
@@ -106,7 +107,7 @@ function buildFrontmatter(
 function cleanMarkdown(markdown: string): Root {
   const parsed = parseMarkdown(stripMkdocsFrontmatter(markdown));
   const stripped = stripNextArrow(stripNavChain(stripLangBar(stripHtmlComments(parsed))));
-  return mkdocsAdmonitions(stripMaterialNav(stripped));
+  return plainDashes(mkdocsAdmonitions(stripMaterialNav(stripped)));
 }
 
 function linkContext(input: TransformInput, fromPath: string): LinkContext {

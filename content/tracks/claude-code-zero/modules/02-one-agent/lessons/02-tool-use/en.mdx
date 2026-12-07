@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"Add a tool, add just one handler"* — The loop stays the same. Register the new tool in the dispatch map and you're done.
+> *"Add a tool, add just one handler"*, The loop stays the same. Register the new tool in the dispatch map and you're done.
 >
-> **Harness Layer**: Tool Dispatch — Expanding the model's reach.
+> **Harness Layer**: Tool Dispatch, Expanding the model's reach.
 
 ---
 
@@ -35,7 +35,7 @@ The model thinks "read this file" but has to spell out `cat path/to/file`. An ex
 
 <Figure src="tool-dispatch" alt="Tool Dispatch" />
 
-The s01 loop is fully preserved (LLM call, `tool_use` block check, message append — not a single word changed). The only change is in that one line of tool execution: `run_bash()` is replaced with `TOOL_HANDLERS[block.name]()` dispatch lookup.
+The s01 loop is fully preserved (LLM call, `tool_use` block check, message append, not a single word changed). The only change is in that one line of tool execution: `run_bash()` is replaced with `TOOL_HANDLERS[block.name]()` dispatch lookup.
 
 Adding a tool to the Agent requires just two things:
 
@@ -122,7 +122,7 @@ Adding a tool = one entry in `TOOLS` array + one line in `TOOL_HANDLERS` dict. T
 
 ## Multiple Tool Calls
 
-The model often returns multiple tool_use calls at once — "read a.py and b.py, then list all .py files".
+The model often returns multiple tool_use calls at once, "read a.py and b.py, then list all .py files".
 
 Calls are executed one by one in their original `response.content` order.
 
@@ -135,7 +135,7 @@ Calls are executed one by one in their original `response.content` order.
 | TOOL_HANDLERS       | Tool name → handler function dict. Add a tool = add one mapping line              |
 | Tool Definition     | JSON schema telling the model "what I can do"                                     |
 | Multiple tool calls | Model may return multiple tool_use at once; calls execute in their original order |
-| Loop Unchanged      | s01's `while True` loop — not a single line changed                               |
+| Loop Unchanged      | s01's `while True` loop, not a single line changed                               |
 
 ---
 
@@ -172,4 +172,4 @@ What to watch for: When does the model call just one tool, and when does it call
 
 ## What's Next
 
-The Agent now has 5 specialized tools. File tools are protected by `safe_path`, but bash is unrestricted — `rm -rf /` still runs.
+The Agent now has 5 specialized tools. File tools are protected by `safe_path`, but bash is unrestricted, `rm -rf /` still runs.

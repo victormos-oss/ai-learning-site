@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { pickLocalized } from "@/features/content/resolve";
 import type { ContentLocale } from "@/features/content/schema";
 import type { LessonRecord } from "@/features/content/types";
+import { BoardArrival } from "./BoardArrival";
 import { FlightRow, type FlightStatus } from "./FlightRow";
 
 type Props = {
@@ -23,6 +24,7 @@ function statusFor(index: number, nextIndex: number): FlightStatus {
 /** The timetable: six rows, the next lesson in amber, the whole row a link. */
 export function DeparturesBoard({ trackSlug, lessons, locale, nextIndex = 0 }: Props) {
   const t = useTranslations("landing");
+  const common = useTranslations("common");
   const rows = lessons.slice(0, ROWS_ON_BOARD);
 
   return (
@@ -61,11 +63,21 @@ export function DeparturesBoard({ trackSlug, lessons, locale, nextIndex = 0 }: P
           );
         })}
       </ol>
-      <p className="departures__all">
-        <Link href={`/tracks/${trackSlug}`} className="departures__all-link">
-          {t("allLessons")}
-        </Link>
+      <p className="departures__foot">
+        <span>
+          <span className="departures__foot-author">{common("author")}</span>
+          {", "}
+          {common("authorRole")}
+        </span>
+        <span>
+          {t("foot")}
+          {" · "}
+          <Link href={`/tracks/${trackSlug}`} className="departures__foot-link">
+            {t("allLessons")}
+          </Link>
+        </span>
       </p>
+      <BoardArrival locale={locale} />
     </section>
   );
 }

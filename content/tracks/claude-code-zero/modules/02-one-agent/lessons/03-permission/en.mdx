@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"Check permissions before executing"* — The permission pipeline decides which operations need approval.
+> *"Check permissions before executing"*, The permission pipeline decides which operations need approval.
 >
-> **Harness Layer**: Permission — a gate before tool execution.
+> **Harness Layer**: Permission, a gate before tool execution.
 
 ---
 
@@ -27,7 +27,7 @@ attribution:
 
 s02's Agent has 5 tools. File tools are protected by `safe_path`, but bash is unrestricted. Ask it to "clean up the project," and it might run `rm -rf /`.
 
-Safety can't rely on trusting the model — it needs code: a check before every tool execution.
+Safety can't rely on trusting the model, it needs code: a check before every tool execution.
 
 ---
 
@@ -35,7 +35,7 @@ Safety can't rely on trusting the model — it needs code: a check before every 
 
 <Figure src="permission-overview" alt="Permission Overview" />
 
-s02's loop is fully preserved. The only change is inserting `check_permission()` before tool execution — each tool call passes through three gates in a fixed order: hard deny first, then soft ask, and if neither matches, allow.
+s02's loop is fully preserved. The only change is inserting `check_permission()` before tool execution, each tool call passes through three gates in a fixed order: hard deny first, then soft ask, and if neither matches, allow.
 
 The three gates correspond to three decisions:
 
@@ -68,7 +68,7 @@ def check_deny_list(command: str) -> str | None:
     return None
 ```
 
-**Gate 2**: Rule matching — describes "when to ask the user." Each rule specifies a tool and a check condition.
+**Gate 2**: Rule matching, describes "when to ask the user." Each rule specifies a tool and a check condition.
 
 ```python
 import re
@@ -148,7 +148,7 @@ for block in tool_calls:
 | Component      | Before (s02)                | After (s03)                                              |
 | -------------- | --------------------------- | -------------------------------------------------------- |
 | Security model | None (trust the model)      | Three-gate permission pipeline                           |
-| New functions  | —                           | check_deny_list, check_rules, ask_user, check_permission |
+| New functions  |, | check_deny_list, check_rules, ask_user, check_permission |
 | Loop           | Executes all tools directly | Inserts check_permission() before execution              |
 
 ---
@@ -176,4 +176,4 @@ What to watch for: Which operations pass through? Which need your confirmation? 
 
 ## What's Next
 
-Permission checks are in place — but every check is hardcoded as `check_permission()` inside the loop. What if you want to add logging before and after each tool execution? What if you want to auto-trigger a git commit after certain operations? Scattering this extension logic throughout the loop makes it bloat.
+Permission checks are in place, but every check is hardcoded as `check_permission()` inside the loop. What if you want to add logging before and after each tool execution? What if you want to auto-trigger a git commit after certain operations? Scattering this extension logic throughout the loop makes it bloat.

@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"Break big goals into small tasks, order them, persist"* — File-persisted task graph, the foundation for multi-agent collaboration.
+> *"Break big goals into small tasks, order them, persist"*, File-persisted task graph, the foundation for multi-agent collaboration.
 >
-> **Harness Layer**: Tasks — Persisted goals, recoverable progress.
+> **Harness Layer**: Tasks, Persisted goals, recoverable progress.
 
 ---
 
@@ -207,7 +207,7 @@ claim_task(tests.id)        # ✓ Claimed (endpoints completed)
 complete_task(tests.id)     # ✓ Completed
 ```
 
-Each `create_task` writes a JSON file; `update_task`, `claim_task`, and `complete_task` update it. Across sessions, the `.tasks/` directory persists — the agent reads the files to recover progress.
+Each `create_task` writes a JSON file; `update_task`, `claim_task`, and `complete_task` update it. Across sessions, the `.tasks/` directory persists, the agent reads the files to recover progress.
 
 ---
 
@@ -223,7 +223,7 @@ Try these prompts:
 1. `Create tasks: setup database schema, create API endpoints (depends on schema), write tests (depends on endpoints), write docs (depends on schema)`
 2. `List all tasks and their statuses`
 3. `Claim the first unblocked task and complete it`
-4. `List tasks again — which ones are now unblocked?`
+4. `List tasks again, which ones are now unblocked?`
 
 What to observe: Are JSON files generated in the `.tasks/` directory? After completing a task, are the blocked tasks unblocked?
 

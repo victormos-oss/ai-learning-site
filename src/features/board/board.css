@@ -315,12 +315,85 @@
   justify-self: start;
 }
 
-.departures__all {
-  margin-top: 1.25rem;
-  text-align: right;
+/* Stamped plates in the rows: one plate for the number, the time and the status. */
+.flight-row .flap-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2.5rem;
+  padding: 0 0.8rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  box-shadow:
+    0 2px 0 var(--flap-slit),
+    inset 0 -1px 0 rgb(0 0 0 / 0.22);
 }
 
-.departures__all-link,
+.flight-row .flap-strip--number {
+  inline-size: 4.25rem;
+  padding: 0;
+  font-size: 1.55rem;
+}
+
+.flight-row .flap-strip--time {
+  min-inline-size: 5.5rem;
+}
+
+.flight-row .flap-strip--status {
+  min-inline-size: 14.375rem;
+}
+
+.flap-strip[data-tone="done"] {
+  background: var(--flap-done);
+  color: var(--flap-done-ink);
+}
+
+/* The foot of the board: author left, sources and the way to the full timetable right. */
+.departures__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+  padding: 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--board-muted);
+}
+
+.departures__foot-author {
+  font-family: var(--font-board);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--board-text);
+}
+
+.departures__foot-link {
+  color: var(--board-text);
+  text-decoration-color: color-mix(in srgb, var(--board-text) 50%, transparent);
+}
+
+/* Sections under the rail on narrow screens: three plates in a row. */
+.rail-nav {
+  padding: 0.75rem 1rem 0;
+}
+
+.rail-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-nav a {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
 .board-section__link,
 .board-footer a {
   color: var(--amber);
@@ -422,8 +495,18 @@
     justify-self: end;
   }
 
-  .flap-strip {
-    font-size: 0.95rem;
+  .flight-row .flap-strip {
+    block-size: auto;
+    min-inline-size: 0;
     padding: 0.3rem 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.1;
+  }
+
+  .flight-row .flap-strip--number {
+    inline-size: 3.25rem;
+    block-size: 2.5rem;
+    padding: 0;
+    font-size: 1.4rem;
   }
 }

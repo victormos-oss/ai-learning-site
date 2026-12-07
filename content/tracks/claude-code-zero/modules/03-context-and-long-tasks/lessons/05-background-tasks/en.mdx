@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"Slow operations go to the background, the Agent Loop continues"* — Background threads run commands, and later turns collect completed results.
+> *"Slow operations go to the background, the Agent Loop continues"*, Background threads run commands, and later turns collect completed results.
 >
-> **Harness Layer**: Background — Async execution, doesn't block the main loop.
+> **Harness Layer**: Background, Async execution, doesn't block the main loop.
 
 ---
 
@@ -46,7 +46,7 @@ Sync vs Background:
 | Slow operations   | Current tool call blocks            | Background thread executes                                 |
 | Agent Loop        | Waits for the command to return     | Continues after the placeholder result                     |
 | Result            | Returned after the command finishes | Returns `bg_id` first; collects the result on a later turn |
-| Decision criteria | —                                   | bash `run_in_background` parameter                         |
+| Decision criteria |, | bash `run_in_background` parameter                         |
 
 ---
 
@@ -156,9 +156,9 @@ While npm install ran in the background, the Agent Loop continued with read_file
 | ------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Execution model     | All synchronous             | Slow ops to background thread + notification injection                                                      |
 | bash schema         | `command`                   | `command` + `run_in_background`                                                                             |
-| New functions       | —                           | `should_run_background`, `start_background_task`, `collect_background_results`, `inject_background_results` |
-| New types           | —                           | `BackgroundManager`                                                                                         |
-| Notification format | —                           | `<task_notification>` (doesn't reuse tool_use_id)                                                           |
+| New functions       |, | `should_run_background`, `start_background_task`, `collect_background_results`, `inject_background_results` |
+| New types           |, | `BackgroundManager`                                                                                         |
+| Notification format |, | `<task_notification>` (doesn't reuse tool_use_id)                                                           |
 | Loop behavior       | Tools execute synchronously | Explicit background execution, completed results collected on later turns                                   |
 | Tools               | 5                           | 5 (one parameter added to the bash schema)                                                                  |
 

@@ -17,9 +17,9 @@ attribution:
     relation: adapted
 ---
 
-> *"One tool_use runs an entire orchestration"* — The `Workflow` tool starts a recoverable script runtime that coordinates many agent calls.
+> *"One tool_use runs an entire orchestration"*, The `Workflow` tool starts a recoverable script runtime that coordinates many agent calls.
 >
-> **Harness layer**: Orchestration — run saved multi-agent scripts above the single-agent loop.
+> **Harness layer**: Orchestration, run saved multi-agent scripts above the single-agent loop.
 
 ---
 
@@ -237,7 +237,7 @@ async def sample_workflow(ctx, args):
 | Loop                      | One model-driven loop    | Main loop unchanged; a tool runs scripted orchestration                                                               |
 | Who decides the next step | Model decides each round | Script declares the orchestration in advance                                                                          |
 | Multiple agents           | One-shot s06 subagents   | Scripted, resumable calls through an agent-runner boundary                                                            |
-| New mechanisms            | —                        | Script primitives, host registry and tool adapter, task lifecycle, progress events, journal/resume, structured output |
+| New mechanisms            |, | Script primitives, host registry and tool adapter, task lifecycle, progress events, journal/resume, structured output |
 
 s16 does not replace the main loop. It exposes `Workflow` at the tool layer and starts a local workflow runtime behind it: one saved script coordinates N calls through an agent-runner boundary. An s06 subagent is dispatched once at the model's discretion; s16 turns the orchestration into resumable host code.
 

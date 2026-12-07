@@ -16,6 +16,7 @@
   "language": "Idioma",
   "board": "Panel de salidas",
   "allLessons": "Horario completo",
+  "foot": "Fuentes MIT · autoría en cada lección",
   "practice": {
     "heading": "Práctica verificada en tu terminal",
     "body": "Cada módulo termina con una tarea que resuelves en Claude Code. Un script local comprueba el resultado: sin cuenta y sin subir nada.",

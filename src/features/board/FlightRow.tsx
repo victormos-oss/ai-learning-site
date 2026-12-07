@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { FlapText, type FlapTone } from "./FlapText";
+import { FlapText } from "./FlapText";
 
 export type FlightStatus = "departing" | "scheduled" | "arrived";
 
@@ -13,16 +13,17 @@ type Props = {
   locale: string;
 };
 
-const STATUS_TONE: Record<FlightStatus, FlapTone> = {
+const STATUS_TONE: Record<FlightStatus, "amber" | "flap" | "done"> = {
   departing: "amber",
   scheduled: "flap",
   arrived: "done",
 };
 
 /**
- * One departure: the whole row is the link to the lesson. Wide screens set the
- * name and status as plates; narrow screens show them as single strips so the
- * row never overflows. The accessible name comes from the visually hidden text.
+ * One departure: the whole row is the link to the lesson. The number, time and
+ * status are stamped plates (one plate each, as on the sketch); the name is
+ * set letter by letter on wide screens and as one strip on narrow ones. The
+ * accessible name is the visible text in reading order.
  */
 export function FlightRow({
   href,
@@ -38,7 +39,7 @@ export function FlightRow({
     <li className="flight-row" data-status={status}>
       <Link href={href} className="flight-row__link">
         <span className="flight-row__cell flight-row__cell--number">
-          <FlapText text={number} size="md" />
+          <span className="flap-strip flap-strip--number">{number}</span>
         </span>
         <span className="flight-row__cell flight-row__cell--name">
           <span className="flight-row__plates">
@@ -50,15 +51,13 @@ export function FlightRow({
           </span>
         </span>
         <span className="flight-row__cell flight-row__cell--time">
-          {duration ? <FlapText text={duration} size="sm" /> : null}
+          {duration ? (
+            <span className="flap-strip flap-strip--time">{duration}</span>
+          ) : null}
         </span>
         <span className="flight-row__cell flight-row__cell--status">
-          <span className="flight-row__plates">
-            <FlapText text={statusLabel} size="sm" tone={tone} />
-          </span>
-          <span className="flight-row__strip flap-strip" data-tone={tone}>
-            <span aria-hidden="true">{statusLabel}</span>
-            <span className="sr-only">{statusLabel}</span>
+          <span className="flap-strip flap-strip--status" data-tone={tone}>
+            {statusLabel}
           </span>
         </span>
       </Link>

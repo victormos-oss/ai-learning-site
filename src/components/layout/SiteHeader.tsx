@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
+import { LanguageFlag } from "@/features/board/LanguageFlag";
 import { ThemeSwitcher } from "@/features/theme/ThemeSwitcher";
 
 const NAV_ITEMS = [
@@ -38,7 +38,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-4">
           <ThemeSwitcher />
-          <LanguageSwitcher />
+          <LanguageFlag />
         </div>
       </div>
     </header>
